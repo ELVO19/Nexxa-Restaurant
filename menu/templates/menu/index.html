@@ -1,0 +1,1061 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXXA — Fine African Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold:       #C9A84C;
+      --gold-light: #E2C97E;
+      --gold-pale:  #F5EDD4;
+      --black:      #0A0A0A;
+      --black2:     #111111;
+      --black3:     #1A1A1A;
+      --black4:     #242424;
+      --text:       #E8DFC8;
+      --muted:      #7A7060;
+      --line:       rgba(201,168,76,0.2);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Outfit',sans-serif; background:var(--black); color:var(--text); overflow-x:hidden; }
+    ::-webkit-scrollbar { width:3px; }
+    ::-webkit-scrollbar-thumb { background:var(--gold); }
+
+    /* ══ NAV ══ */
+    nav {
+      position:fixed; top:0; width:100%; z-index:200;
+      height:76px; padding:0 56px;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(10,10,10,0.94);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(18px);
+    }
+    .logo {
+      display:flex; align-items:center; gap:14px; text-decoration:none;
+    }
+    .logo-icon {
+      width:46px; height:46px;
+      background:var(--gold);
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; color:var(--black); flex-shrink:0;
+      box-shadow:0 0 0 2px var(--black), 0 0 0 4px var(--gold);
+    }
+    .logo-text {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.8rem; font-weight:700;
+      color:var(--gold); letter-spacing:3px;
+      line-height:1;
+    }
+    .logo-sub { font-size:0.55rem; letter-spacing:4px; text-transform:uppercase; color:var(--muted); }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a {
+      text-decoration:none; color:var(--muted);
+      font-size:0.72rem; letter-spacing:2px; text-transform:uppercase;
+      font-weight:500; transition:color .25s;
+    }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-right { display:flex; align-items:center; gap:16px; }
+    .cart-btn {
+      background:var(--gold); color:var(--black); border:none;
+      padding:10px 22px; font-family:'Outfit',sans-serif;
+      font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+      cursor:pointer; transition:background .3s; position:relative;
+    }
+    .cart-btn:hover { background:var(--gold-light); }
+    .cbadge {
+      position:absolute; top:-8px; right:-8px;
+      background:#c0392b; color:#fff;
+      width:20px; height:20px; border-radius:50%;
+      font-size:0.6rem; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      min-height:100vh; position:relative; overflow:hidden;
+      display:flex; align-items:center;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80');
+      background-size:cover; background-position:center;
+      filter:brightness(0.28);
+    }
+    .hero-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(105deg, rgba(10,10,10,0.95) 40%, rgba(201,168,76,0.06) 100%);
+    }
+    .hero-pattern {
+      position:absolute; inset:0; opacity:0.04;
+      background-image:repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+      background-size:20px 20px;
+    }
+    .hero-content {
+      position:relative; z-index:2;
+      padding:0 56px; padding-top:76px;
+      max-width:800px;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid var(--gold); padding:7px 18px;
+      font-size:0.65rem; letter-spacing:4px; text-transform:uppercase;
+      color:var(--gold); margin-bottom:32px;
+    }
+    .hero-badge span { width:6px; height:6px; background:var(--gold); border-radius:50%; }
+    .hero-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3.5rem,8vw,7rem);
+      font-weight:700; line-height:1;
+      color:#fff; margin-bottom:12px;
+    }
+    .hero-title em { color:var(--gold); font-style:italic; display:block; }
+    .hero-divider {
+      width:80px; height:2px; background:var(--gold);
+      margin:28px 0;
+    }
+    .hero-desc {
+      font-size:1.05rem; font-weight:300; line-height:1.8;
+      color:rgba(232,223,200,0.7); max-width:480px; margin-bottom:44px;
+    }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-gold {
+      background:var(--gold); color:var(--black); border:none;
+      padding:15px 38px; font-family:'Outfit',sans-serif;
+      font-size:0.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+      cursor:pointer; transition:all .3s;
+    }
+    .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+    .btn-border {
+      background:transparent; color:var(--text);
+      border:1px solid rgba(232,223,200,0.3);
+      padding:15px 38px; font-family:'Outfit',sans-serif;
+      font-size:0.78rem; font-weight:500; letter-spacing:2px; text-transform:uppercase;
+      cursor:pointer; transition:all .3s;
+    }
+    .btn-border:hover { border-color:var(--gold); color:var(--gold); }
+    .hero-stats {
+      position:absolute; right:56px; bottom:60px; z-index:2;
+      display:flex; flex-direction:column; gap:24px; text-align:right;
+    }
+    .hstat-n {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.8rem; font-weight:700; color:var(--gold); line-height:1;
+    }
+    .hstat-l { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+
+    /* ══ SECTION SHARED ══ */
+    .sec { padding:100px 56px; }
+    .sec-inner { max-width:1200px; margin:0 auto; }
+    .sec-head { margin-bottom:60px; }
+    .sec-tag {
+      font-size:0.62rem; letter-spacing:5px; text-transform:uppercase;
+      color:var(--gold); margin-bottom:14px;
+      display:flex; align-items:center; gap:12px;
+    }
+    .sec-tag::before { content:''; width:28px; height:1px; background:var(--gold); }
+    .sec-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.2rem,4.5vw,3.8rem); font-weight:700;
+      line-height:1.05; color:#fff;
+    }
+    .gold-rule { width:56px; height:2px; background:var(--gold); margin-top:18px; }
+
+    /* ══ ABOUT ══ */
+    #about { background:var(--black2); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .about-imgs { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .about-img {
+      aspect-ratio:3/4; overflow:hidden; position:relative;
+    }
+    .about-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+    .about-img:hover img { transform:scale(1.04); }
+    .about-img.tall { grid-row:span 2; aspect-ratio:auto; }
+    .about-gold-box {
+      background:var(--gold); color:var(--black);
+      padding:20px; display:flex; flex-direction:column; justify-content:flex-end;
+      aspect-ratio:3/4;
+    }
+    .about-gold-box .bnum {
+      font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:700; line-height:1;
+    }
+    .about-gold-box .blabel { font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; font-weight:600; margin-top:6px; }
+    .about-text p {
+      font-size:0.98rem; font-weight:300; line-height:1.85;
+      color:var(--muted); margin-bottom:18px;
+    }
+    .about-features { display:flex; flex-direction:column; gap:12px; margin-top:28px; }
+    .af {
+      display:flex; align-items:center; gap:14px;
+      padding:14px 18px; border:1px solid var(--line);
+      transition:border-color .3s;
+    }
+    .af:hover { border-color:var(--gold); }
+    .af-icon { font-size:1.4rem; }
+    .af-label { font-size:0.82rem; font-weight:500; letter-spacing:1px; color:var(--text); }
+
+    /* ══ MENU ══ */
+    #menu { background:var(--black); }
+    .menu-tabs {
+      display:flex; gap:0; margin-bottom:48px;
+      border-bottom:1px solid var(--line);
+    }
+    .mtab {
+      background:none; border:none; border-bottom:2px solid transparent;
+      margin-bottom:-1px; padding:13px 26px;
+      font-family:'Outfit',sans-serif; font-size:0.72rem;
+      font-weight:500; letter-spacing:2px; text-transform:uppercase;
+      color:var(--muted); cursor:pointer; transition:all .25s;
+    }
+    .mtab.on { color:var(--gold); border-bottom-color:var(--gold); }
+    .mtab:hover:not(.on) { color:var(--text); }
+    .menu-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+      gap:1px; background:var(--line);
+    }
+    .mcat { display:none; }
+    .mcat.on { display:contents; }
+    .mcard {
+      background:var(--black2); overflow:hidden; position:relative;
+      transition:transform .35s, box-shadow .35s;
+    }
+    .mcard:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(201,168,76,0.1); }
+    .mcard-img { height:210px; overflow:hidden; }
+    .mcard-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .mcard:hover .mcard-img img { transform:scale(1.06); }
+    .mcard-body { padding:22px; }
+    .mcard-tag { font-size:0.58rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+    .mcard-name { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:#fff; margin-bottom:8px; }
+    .mcard-desc { font-size:0.8rem; color:var(--muted); line-height:1.65; margin-bottom:18px; }
+    .mcard-foot { display:flex; justify-content:space-between; align-items:center; }
+    .mcard-price { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; color:var(--gold); }
+    .add-btn {
+      background:transparent; border:1px solid var(--gold);
+      color:var(--gold); padding:8px 20px;
+      font-family:'Outfit',sans-serif; font-size:0.65rem;
+      font-weight:600; letter-spacing:2px; text-transform:uppercase;
+      cursor:pointer; transition:all .3s;
+    }
+    .add-btn:hover { background:var(--gold); color:var(--black); }
+
+    /* ══ ORDER ══ */
+    #order { background:var(--black3); }
+    .order-layout { display:grid; grid-template-columns:1fr 420px; gap:60px; align-items:start; }
+    .order-cart-box {
+      background:var(--black2); border:1px solid var(--line); padding:28px; position:sticky; top:96px;
+    }
+    .ocb-title {
+      font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600;
+      color:#fff; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--line);
+    }
+    .ci { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(201,168,76,0.07); }
+    .ci-pic { width:48px; height:48px; border-radius:0; overflow:hidden; flex-shrink:0; }
+    .ci-pic img { width:100%; height:100%; object-fit:cover; }
+    .ci-name { font-size:0.85rem; font-weight:500; color:var(--text); flex:1; }
+    .ci-price { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--gold); }
+    .ci-rm { background:none; border:none; color:var(--muted); font-size:1rem; cursor:pointer; transition:color .2s; }
+    .ci-rm:hover { color:#e74c3c; }
+    .cart-empty-msg { text-align:center; color:var(--muted); padding:32px 0; font-size:0.82rem; letter-spacing:1px; }
+    .cart-total-row { display:flex; justify-content:space-between; align-items:center; margin:20px 0 0; padding-top:16px; border-top:1px solid var(--line); }
+    .ctl { font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+    .ctv { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--gold); }
+    .order-form { }
+    .frow { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .frow.one { grid-template-columns:1fr; }
+    .fg { display:flex; flex-direction:column; gap:7px; }
+    .fg label { font-size:0.62rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); }
+    .fg input,.fg select,.fg textarea {
+      background:var(--black2); border:1px solid var(--line);
+      color:var(--text); padding:13px 15px;
+      font-family:'Outfit',sans-serif; font-size:0.88rem;
+      outline:none; transition:border-color .3s; width:100%;
+    }
+    .fg input:focus,.fg select:focus,.fg textarea:focus { border-color:var(--gold); }
+    .fg select option { background:var(--black2); }
+    .fg textarea { resize:vertical; min-height:90px; }
+    .sub-btn {
+      width:100%; background:var(--gold); color:var(--black); border:none;
+      padding:17px; font-family:'Outfit',sans-serif;
+      font-size:0.8rem; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+      cursor:pointer; transition:background .3s; margin-top:6px;
+    }
+    .sub-btn:hover { background:var(--gold-light); }
+
+    /* ══ RESERVE ══ */
+    #reserve { background:var(--black); }
+    .reserve-wrap { max-width:760px; }
+    .reserve-desc { font-size:0.98rem; color:var(--muted); line-height:1.8; margin:18px 0 36px; }
+
+    /* ══ STAFF ══ */
+    #staff { background:var(--black2); }
+    .staff-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1px; background:var(--line); margin-top:50px; }
+    .scard { background:var(--black3); overflow:hidden; transition:transform .35s; }
+    .scard:hover { transform:translateY(-4px); }
+    .scard-img { height:280px; overflow:hidden; position:relative; }
+    .scard-img img { width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .5s; filter:grayscale(20%); }
+    .scard:hover .scard-img img { transform:scale(1.05); filter:grayscale(0%); }
+    .scard-img-overlay {
+      position:absolute; bottom:0; left:0; right:0; height:50%;
+      background:linear-gradient(transparent, rgba(10,10,10,0.85));
+    }
+    .scard-body { padding:22px; border-top:2px solid var(--gold); }
+    .scard-role { font-size:0.58rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+    .scard-name { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; color:#fff; margin-bottom:8px; }
+    .scard-bio { font-size:0.78rem; color:var(--muted); line-height:1.65; }
+
+    /* ══ CONTACT ══ */
+    #contact { background:var(--black3); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+    .contact-img-wrap { position:relative; }
+    .contact-img-wrap img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
+    .contact-gold-strip {
+      position:absolute; bottom:-2px; left:0; right:0; height:4px; background:var(--gold);
+    }
+    .info-block { margin-bottom:32px; }
+    .info-label { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+    .info-val { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:#fff; line-height:1.5; }
+
+    /* ══ CART SIDEBAR ══ */
+    .cart-overlay {
+      position:fixed; inset:0; background:rgba(0,0,0,0.75);
+      z-index:300; opacity:0; pointer-events:none; transition:opacity .3s;
+    }
+    .cart-overlay.open { opacity:1; pointer-events:all; }
+    .cart-panel {
+      position:fixed; right:0; top:0; bottom:0; width:400px;
+      background:var(--black2); border-left:1px solid var(--line);
+      z-index:301;
+      transform:translateX(100%); transition:transform .45s cubic-bezier(.4,0,.2,1);
+      display:flex; flex-direction:column;
+    }
+    .cart-panel.open { transform:translateX(0); }
+    .cp-hd { padding:26px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
+    .cp-hd-title { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; color:#fff; }
+    .cp-x { background:none; border:none; color:var(--muted); font-size:1.3rem; cursor:pointer; transition:color .2s; }
+    .cp-x:hover { color:var(--gold); }
+    .cp-body { flex:1; overflow-y:auto; padding:18px 26px; }
+    .cp-foot { padding:22px 26px; border-top:1px solid var(--line); }
+    .cp-total { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .cp-go {
+      width:100%; background:var(--gold); color:var(--black); border:none; padding:15px;
+      font-family:'Outfit',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+      cursor:pointer; transition:background .3s;
+    }
+    .cp-go:hover { background:var(--gold-light); }
+
+    /* ══ TOAST ══ */
+    .toast {
+      position:fixed; bottom:28px; left:50%;
+      transform:translateX(-50%) translateY(72px);
+      background:var(--black3); border:1px solid var(--gold);
+      color:var(--text); padding:13px 26px;
+      font-size:0.76rem; letter-spacing:1.5px;
+      z-index:400; transition:transform .4s cubic-bezier(.4,0,.2,1);
+      pointer-events:none; white-space:nowrap;
+    }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+    .toast.ok  { border-color:#27ae60; }
+    .toast.err { border-color:#e74c3c; }
+
+    /* ══ FOOTER ══ */
+    footer {
+      background:var(--black); border-top:1px solid var(--line);
+      padding:40px 56px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .fl { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .footer-links { display:flex; gap:28px; }
+    .footer-links a { font-size:0.68rem; color:var(--muted); text-decoration:none; letter-spacing:1.5px; text-transform:uppercase; transition:color .2s; }
+    .footer-links a:hover { color:var(--gold); }
+    .footer-copy { font-size:0.68rem; color:var(--muted); letter-spacing:1px; }
+
+    @media(max-width:900px) {
+      nav { padding:0 20px; }
+      .nav-links { display:none; }
+      .sec { padding:70px 20px; }
+      .hero-content { padding:0 20px; padding-top:76px; }
+      .hero-stats { display:none; }
+      .about-grid,.order-layout,.contact-grid { grid-template-columns:1fr; gap:40px; }
+      .frow { grid-template-columns:1fr; }
+      footer { flex-direction:column; gap:18px; text-align:center; padding:28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🍽️</div>
+    <div>
+      <div class="logo-text">NEXXA</div>
+      <div class="logo-sub">Fine African Dining</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+    <li><a href="#staff">Staff</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      Cart <span class="cbadge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> Nairobi's Finest Table</div>
+    <h1 class="hero-title">
+      Where Africa<br>
+      <em>Dines in Gold</em>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">A celebration of bold African flavours, heritage recipes, and modern culinary artistry — served in an atmosphere of timeless elegance.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Our Menu</button>
+      <button class="btn-border" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hstat-n">15+</div><div class="hstat-l">Years of craft</div></div>
+    <div><div class="hstat-n">60k</div><div class="hstat-l">Happy guests</div></div>
+    <div><div class="hstat-n">4★</div><div class="hstat-l">Michelin rated</div></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <!-- Image mosaic -->
+      <div class="about-imgs">
+        <div class="about-img tall" style="grid-row:span 2">
+          <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80" alt="Chef at work" loading="lazy"/>
+        </div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Beautiful dish" loading="lazy"/>
+        </div>
+        <div class="about-gold-box">
+          <div class="bnum">2008</div>
+          <div class="blabel">Est. Nairobi</div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="about-text">
+        <div class="sec-tag">Our Heritage</div>
+        <h2 class="sec-title">A Story Born<br>in the Heart<br>of Africa</h2>
+        <div class="gold-rule"></div>
+        <p style="margin-top:28px">Nexxa was founded with one mission — to bring the depth, warmth, and extraordinary variety of African cuisine to a world-class dining table. From the spice routes of East Africa to the rich stews of West Africa, our menu is a love letter to the continent.</p>
+        <p>Every ingredient is sourced with care. Every recipe carries a story. Every guest leaves with a memory that lingers like the smell of freshly ground spices.</p>
+        <div class="about-features">
+          <div class="af"><span class="af-icon">🌿</span><span class="af-label">Farm-to-table, locally sourced</span></div>
+          <div class="af"><span class="af-icon">🔥</span><span class="af-label">Open wood-fire kitchen</span></div>
+          <div class="af"><span class="af-icon">🍷</span><span class="af-label">Curated African wine cellar</span></div>
+          <div class="af"><span class="af-icon">🎶</span><span class="af-label">Live Afrojazz on weekends</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MENU ═══ -->
+<section class="sec" id="menu">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-tag">Culinary Selection</div>
+      <h2 class="sec-title">Our Menu</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="menu-tabs">
+      <button class="mtab on"  onclick="switchTab('starters',this)">Starters</button>
+      <button class="mtab" onclick="switchTab('mains',this)">Mains</button>
+      <button class="mtab" onclick="switchTab('african',this)">African Classics</button>
+      <button class="mtab" onclick="switchTab('desserts',this)">Desserts</button>
+      <button class="mtab" onclick="switchTab('drinks',this)">Drinks</button>
+    </div>
+    <div class="menu-grid">
+
+      <!-- STARTERS -->
+      <div class="mcat on" id="cat-starters">
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=600&q=80" alt="Beef Samosas" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Starter</div>
+            <div class="mcard-name">Crispy Beef Samosas</div>
+            <div class="mcard-desc">Golden pastry filled with spiced minced beef, onions and coriander. Served with tamarind chutney.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$9</span>
+              <button class="add-btn" onclick="addCart(1,'Crispy Beef Samosas',9,'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Soup" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Starter · Vegan</div>
+            <div class="mcard-name">Groundnut Soup Shot</div>
+            <div class="mcard-desc">Velvety West African groundnut broth, scotch bonnet, sweet potato, served warm in a clay cup.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$8</span>
+              <button class="add-btn" onclick="addCart(2,'Groundnut Soup Shot',8,'https://images.unsplash.com/photo-1547592180-85f173990554?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80" alt="Avocado" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Starter · Vegan</div>
+            <div class="mcard-name">Kenyan Avocado Toast</div>
+            <div class="mcard-desc">Hass avocado on grilled sourdough, roasted tomatoes, dukkah spice, chilli flakes, lemon.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$11</span>
+              <button class="add-btn" onclick="addCart(3,'Kenyan Avocado Toast',11,'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAINS -->
+      <div class="mcat" id="cat-mains">
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Grilled Meat" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Main · Grill</div>
+            <div class="mcard-name">Nyama Choma Platter</div>
+            <div class="mcard-desc">Kenya's iconic fire-grilled goat and beef ribs, rock salt, kachumbari salsa, roasted corn.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$38</span>
+              <button class="add-btn" onclick="addCart(4,'Nyama Choma Platter',38,'https://images.unsplash.com/photo-1544025162-d76694265947?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=600&q=80" alt="Fish" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Main · Seafood</div>
+            <div class="mcard-name">Tilapia wa Kupaka</div>
+            <div class="mcard-desc">Whole Tilapia baked in coconut, tomato and tamarind sauce. Served with fragrant pilau rice.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$32</span>
+              <button class="add-btn" onclick="addCart(5,'Tilapia wa Kupaka',32,'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80" alt="Chicken" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Main</div>
+            <div class="mcard-name">Suya Chicken Supreme</div>
+            <div class="mcard-desc">Free-range chicken marinated in suya spice paste, chargrilled, sliced over a warm yam purée.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$29</span>
+              <button class="add-btn" onclick="addCart(6,'Suya Chicken Supreme',29,'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AFRICAN CLASSICS -->
+      <div class="mcat" id="cat-african">
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Rice dish" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Classic · West Africa</div>
+            <div class="mcard-name">Jollof Rice Royal</div>
+            <div class="mcard-desc">Party-style Jollof cooked in a rich tomato-pepper base, smoky bottom crust, fried plantain, coleslaw.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$22</span>
+              <button class="add-btn" onclick="addCart(7,'Jollof Rice Royal',22,'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1567364816519-cbc71715c0e8?w=600&q=80" alt="Stew" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Classic · Ethiopia</div>
+            <div class="mcard-name">Doro Wat</div>
+            <div class="mcard-desc">Ethiopia's beloved slow-braised chicken in berbere spice, hard-boiled egg, served on injera flatbread.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$26</span>
+              <button class="add-btn" onclick="addCart(8,'Doro Wat',26,'https://images.unsplash.com/photo-1567364816519-cbc71715c0e8?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=80" alt="Ugali" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Classic · East Africa</div>
+            <div class="mcard-name">Ugali & Sukuma Wiki</div>
+            <div class="mcard-desc">Stone-ground maize ugali, sautéed kale with garlic and tomatoes, served with tender braised beef.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$18</span>
+              <button class="add-btn" onclick="addCart(9,'Ugali & Sukuma Wiki',18,'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Tagine" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Classic · North Africa</div>
+            <div class="mcard-name">Lamb Tagine</div>
+            <div class="mcard-desc">Slow-cooked Moroccan lamb, preserved lemon, green olives, ras el hanout, couscous, harissa yoghurt.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$34</span>
+              <button class="add-btn" onclick="addCart(10,'Lamb Tagine',34,'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="mcat" id="cat-desserts">
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Dessert" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Dessert</div>
+            <div class="mcard-name">Mandazi Beignets</div>
+            <div class="mcard-desc">East African cardamom doughnuts, warm honey-ginger glaze, mango sorbet, toasted coconut.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$10</span>
+              <button class="add-btn" onclick="addCart(11,'Mandazi Beignets',10,'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Chocolate cake" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Dessert</div>
+            <div class="mcard-name">Dark Chocolate & Baobab</div>
+            <div class="mcard-desc">Valrhona chocolate fondant, baobab curd, salted caramel, vanilla bean cream.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$13</span>
+              <button class="add-btn" onclick="addCart(12,'Dark Chocolate & Baobab',13,'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="mcat" id="cat-drinks">
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Cocktail" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Cocktail</div>
+            <div class="mcard-name">Nexxa Signature Sour</div>
+            <div class="mcard-desc">Kenyan gin, hibiscus syrup, passion fruit, lime juice, egg white foam, edible gold dust.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$16</span>
+              <button class="add-btn" onclick="addCart(13,'Nexxa Signature Sour',16,'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600&q=80" alt="Coffee" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Hot Drink</div>
+            <div class="mcard-name">Ethiopian Pour-Over</div>
+            <div class="mcard-desc">Single-origin Yirgacheffe beans, slow-poured at the table, jasmine and blueberry notes.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$7</span>
+              <button class="add-btn" onclick="addCart(14,'Ethiopian Pour-Over',7,'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+        <div class="mcard">
+          <div class="mcard-img"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Juice" loading="lazy"/></div>
+          <div class="mcard-body">
+            <div class="mcard-tag">Non-Alcoholic</div>
+            <div class="mcard-name">Bissap Hibiscus Cooler</div>
+            <div class="mcard-desc">Chilled hibiscus flower tea, ginger, lime, mint — West Africa's most beloved refreshment.</div>
+            <div class="mcard-foot">
+              <span class="mcard-price">$6</span>
+              <button class="add-btn" onclick="addCart(15,'Bissap Hibiscus Cooler',6,'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=80&q=60')">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /menu-grid -->
+  </div>
+</section>
+
+<!-- ═══ ORDER ═══ -->
+<section class="sec" id="order">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-tag">Place Your Order</div>
+      <h2 class="sec-title">Order Now</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="order-layout">
+      <div class="order-form">
+        <div class="frow">
+          <div class="fg"><label>Full Name</label><input type="text" id="o_name" placeholder="Your full name"/></div>
+          <div class="fg"><label>Table Number</label><input type="text" id="o_table" placeholder="e.g. Table 5 or Takeaway"/></div>
+        </div>
+        <div class="frow one">
+          <div class="fg"><label>Special Requests</label><textarea id="o_notes" placeholder="Allergies, dietary needs, extra spice..."></textarea></div>
+        </div>
+        <button class="sub-btn" onclick="placeOrder()">Send Order to Kitchen →</button>
+      </div>
+      <div class="order-cart-box">
+        <div class="ocb-title">Your Selection</div>
+        <div id="ocbList"><div class="cart-empty-msg">Add items from the menu above.</div></div>
+        <div class="cart-total-row">
+          <span class="ctl">Total</span>
+          <span class="ctv" id="ocbTotal">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESERVE ═══ -->
+<section class="sec" id="reserve">
+  <div class="sec-inner">
+    <div class="reserve-wrap">
+      <div class="sec-tag">Reservations</div>
+      <h2 class="sec-title">Book a Table</h2>
+      <div class="gold-rule"></div>
+      <p class="reserve-desc">We recommend reserving at least 48 hours in advance, especially for weekends and special occasions. Our team will confirm your booking by email.</p>
+      <div class="frow">
+        <div class="fg"><label>First Name</label><input type="text" id="b_fname" placeholder="First name"/></div>
+        <div class="fg"><label>Last Name</label><input type="text" id="b_lname" placeholder="Last name"/></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Email</label><input type="email" id="b_email" placeholder="you@email.com"/></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="b_phone" placeholder="+254 700 000 000"/></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Date</label><input type="date" id="b_date"/></div>
+        <div class="fg"><label>Time</label>
+          <select id="b_time">
+            <option value="">Select time</option>
+            <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
+            <option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option>
+            <option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Number of Guests</label>
+          <select id="b_guests">
+            <option>1 guest</option><option>2 guests</option><option>3 guests</option>
+            <option>4 guests</option><option>5 guests</option><option>6+ guests</option>
+          </select>
+        </div>
+        <div class="fg"><label>Occasion</label>
+          <select id="b_occasion">
+            <option value="">No special occasion</option>
+            <option>Birthday</option><option>Anniversary</option>
+            <option>Business Dinner</option><option>Date Night</option><option>Family Celebration</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow one">
+        <div class="fg"><label>Special Requests</label>
+          <textarea id="b_notes" placeholder="Dietary requirements, accessibility needs, special decorations..."></textarea>
+        </div>
+      </div>
+      <button class="sub-btn" onclick="submitReservation()">Confirm My Reservation →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STAFF ═══ -->
+<section class="sec" id="staff">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-tag">The People Behind the Plate</div>
+      <h2 class="sec-title">Meet Our Team</h2>
+      <div class="gold-rule"></div>
+    </div>
+    <div class="staff-grid">
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=500&q=80" alt="Chef Marcus" loading="lazy"/>
+          <div class="scard-img-overlay"></div>
+        </div>
+        <div class="scard-body">
+          <div class="scard-role">Executive Chef</div>
+          <div class="scard-name">Chef Marcus Adeyemi</div>
+          <div class="scard-bio">Trained in Paris and Lagos. 20 years perfecting the art of African fine dining. Marcus leads our kitchen with passion and deep respect for the continent's flavours.</div>
+        </div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=500&q=80" alt="Chef Amara" loading="lazy"/>
+          <div class="scard-img-overlay"></div>
+        </div>
+        <div class="scard-body">
+          <div class="scard-role">Sous Chef</div>
+          <div class="scard-name">Chef Amara Diallo</div>
+          <div class="scard-bio">From Dakar, Amara specialises in West African fermentation and fire techniques. Her groundnut soups and jollof are the stuff of legend in Nairobi.</div>
+        </div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=500&q=80" alt="David Sommelier" loading="lazy"/>
+          <div class="scard-img-overlay"></div>
+        </div>
+        <div class="scard-body">
+          <div class="scard-role">Head Sommelier</div>
+          <div class="scard-name">David Osei</div>
+          <div class="scard-bio">WSET Level 4 certified, David curates our 200-bottle cellar focusing on African and natural wines that elevate every dish on the menu.</div>
+        </div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?w=500&q=80" alt="Leila Manager" loading="lazy"/>
+          <div class="scard-img-overlay"></div>
+        </div>
+        <div class="scard-body">
+          <div class="scard-role">Restaurant Manager</div>
+          <div class="scard-name">Leila Nkosi</div>
+          <div class="scard-bio">With 12 years in luxury hospitality, Leila ensures that every guest feels truly at home — from the first hello to the final farewell.</div>
+        </div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80" alt="Kai Bartender" loading="lazy"/>
+          <div class="scard-img-overlay"></div>
+        </div>
+        <div class="scard-body">
+          <div class="scard-role">Head Bartender</div>
+          <div class="scard-name">Kai Mwangi</div>
+          <div class="scard-bio">Cocktail champion 2022. Kai's bar programme celebrates African botanicals, hibiscus, baobab and rare gins — each drink a continent in a glass.</div>
+        </div>
+      </div>
+      <div class="scard">
+        <div class="scard-img">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt="Yemi Pastry" loading="lazy"/>
+          <div class="scard-img-overlay"></div>
+        </div>
+        <div class="scard-body">
+          <div class="scard-role">Pastry Chef</div>
+          <div class="scard-name">Yemi Eze</div>
+          <div class="scard-bio">A graduate of Institut Paul Bocuse, Yemi transforms traditional African sweets — mandazi, mbatata, koeksisters — into breathtaking fine-dining desserts.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="sec" id="contact">
+  <div class="sec-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="sec-tag">Find Us</div>
+        <h2 class="sec-title">Get in Touch</h2>
+        <div class="gold-rule"></div>
+        <div style="margin-top:40px; display:flex; flex-direction:column; gap:28px;">
+          <div class="info-block">
+            <div class="info-label">Address</div>
+            <div class="info-val">14 Riverside Drive, Westlands<br>Nairobi, Kenya 00100</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">Opening Hours</div>
+            <div class="info-val">Tue – Fri &nbsp; 12pm – 3pm &amp; 6pm – 11pm<br>Sat – Sun &nbsp; 11am – 11pm<br>Monday &nbsp; Closed</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">Phone</div>
+            <div class="info-val">+254 700 123 456</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">Email</div>
+            <div class="info-val">hello@nexxa.restaurant</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-img-wrap">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80" alt="Restaurant interior" loading="lazy"/>
+          <div class="contact-gold-strip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <a href="#" class="fl">
+    <div class="logo-icon" style="width:36px;height:36px;font-size:1rem;">🍽️</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--gold);letter-spacing:3px;">NEXXA</div>
+  </a>
+  <div class="footer-copy">© 2025 Nexxa Restaurant. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reserve">Reserve</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- ═══ CART SIDEBAR ═══ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cp-hd">
+    <span class="cp-hd-title">Your Order</span>
+    <button class="cp-x" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cp-body" id="cpBody"><div class="cart-empty-msg">Your cart is empty.</div></div>
+  <div class="cp-foot">
+    <div class="cp-total">
+      <span class="ctl">Total</span>
+      <span class="ctv" id="cpTotal">$0.00</span>
+    </div>
+    <button class="cp-go" onclick="goToOrder()">Go to Order →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Django CSRF token — required for POST requests
+  function getCookie(name) {
+    let v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)');
+    return v ? v[2] : null;
+  }
+  const CSRF = getCookie('csrftoken');
+
+  /* ── MENU TABS ── */
+  function switchTab(cat, btn) {
+    document.querySelectorAll('.mcat').forEach(c => c.classList.remove('on'));
+    document.querySelectorAll('.mtab').forEach(b => b.classList.remove('on'));
+    document.getElementById('cat-' + cat).classList.add('on');
+    btn.classList.add('on');
+  }
+
+  /* ── CART ── */
+  let cart = {};
+
+  function addCart(id, name, price, img) {
+    if (cart[id]) cart[id].qty++;
+    else cart[id] = { id, name, price, img, qty: 1 };
+    renderAll();
+    showToast('Added: ' + name, 'ok');
+  }
+  function removeCart(id) { delete cart[id]; renderAll(); }
+  function cartItems()    { return Object.values(cart); }
+  function cartTotal()    { return cartItems().reduce((s,i) => s + i.price * i.qty, 0); }
+  function cartCount()    { return cartItems().reduce((s,i) => s + i.qty, 0); }
+
+  function renderAll() {
+    document.getElementById('cartBadge').textContent = cartCount();
+    const total = '$' + cartTotal().toFixed(2);
+    document.getElementById('cpTotal').textContent   = total;
+    document.getElementById('ocbTotal').textContent  = total;
+
+    const items = cartItems();
+    const emptyMsg = '<div class="cart-empty-msg">Your cart is empty.</div>';
+
+    // Sidebar
+    document.getElementById('cpBody').innerHTML = items.length
+      ? items.map(i => `
+        <div class="ci">
+          <div class="ci-pic"><img src="${i.img}" alt="${i.name}"/></div>
+          <span class="ci-name">${i.name} ×${i.qty}</span>
+          <span class="ci-price">$${(i.price*i.qty).toFixed(2)}</span>
+          <button class="ci-rm" onclick="removeCart(${i.id})">✕</button>
+        </div>`).join('') : emptyMsg;
+
+    // Order section summary
+    document.getElementById('ocbList').innerHTML = items.length
+      ? items.map(i => `
+        <div class="ci">
+          <div class="ci-pic"><img src="${i.img}" alt="${i.name}"/></div>
+          <span class="ci-name">${i.name} ×${i.qty}</span>
+          <span class="ci-price">$${(i.price*i.qty).toFixed(2)}</span>
+          <button class="ci-rm" onclick="removeCart(${i.id})">✕</button>
+        </div>`).join('') : '<div class="cart-empty-msg">Add items from the menu above.</div>';
+  }
+
+  function toggleCart() {
+    document.getElementById('cartPanel').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+  }
+  function goToOrder() {
+    toggleCart();
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* ── TOAST ── */
+  function showToast(msg, type='') {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast ' + type;
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ── PLACE ORDER → /api/order/ ── */
+  async function placeOrder() {
+    const name  = document.getElementById('o_name').value.trim();
+    const table = document.getElementById('o_table').value.trim();
+    const notes = document.getElementById('o_notes').value.trim();
+    const items = cartItems();
+    if (!name)         { showToast('Please enter your name', 'err'); return; }
+    if (!items.length) { showToast('Your cart is empty', 'err'); return; }
+    try {
+      const res = await fetch('/api/order/', {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'X-CSRFToken': CSRF },
+        body: JSON.stringify({
+          customer_name: name, table_number: table || 'Takeaway', notes,
+          items: items.map(i=>({name:i.name,qty:i.qty,price:i.price})),
+          total: cartTotal().toFixed(2)
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        cart = {}; renderAll();
+        ['o_name','o_table','o_notes'].forEach(id => document.getElementById(id).value='');
+        showToast('✓ Order sent to the kitchen!', 'ok');
+      } else { showToast('Error: ' + (data.error||'Failed'), 'err'); }
+    } catch(e) { showToast('Connection error. Try again.', 'err'); }
+  }
+
+  /* ── RESERVATION → /api/booking/ ── */
+  async function submitReservation() {
+    const fname = document.getElementById('b_fname').value.trim();
+    const email = document.getElementById('b_email').value.trim();
+    const date  = document.getElementById('b_date').value;
+    const time  = document.getElementById('b_time').value;
+    if (!fname||!email||!date||!time) { showToast('Please fill in all required fields','err'); return; }
+    try {
+      const res = await fetch('/api/booking/', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},
+        body: JSON.stringify({
+          first_name:fname, last_name:document.getElementById('b_lname').value.trim(),
+          email, phone:document.getElementById('b_phone').value.trim(),
+          date, time, guests:document.getElementById('b_guests').value,
+          occasion:document.getElementById('b_occasion').value,
+          notes:document.getElementById('b_notes').value.trim()
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast('✓ Reservation confirmed! See you soon.','ok');
+        ['b_fname','b_lname','b_email','b_phone','b_date','b_notes'].forEach(id=>document.getElementById(id).value='');
+      } else { showToast('Error: '+(data.error||'Failed'),'err'); }
+    } catch(e) { showToast('Connection error. Try again.','err'); }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Staff{% endblock %}
+{% block topbar_title %}Staff{% endblock %}
+{% block nav_staff %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'staff_create' %}" class="btn btn-primary btn-sm">+ Add Staff</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Staff</h1>
+    <div class="sub">{{ members|length }} team member{{ members|length|pluralize }}</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Status:</span>
+  <a href="{% url 'staff_list' %}" class="filter-chip {% if not current_status %}active{% endif %}">All</a>
+  {% for val, label in status_choices %}
+  <a href="?status={{ val }}" class="filter-chip {% if current_status == val %}active{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  {% if members %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Hire Date</th>
+        <th>Hourly Rate</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for member in members %}
+      <tr>
+        <td>
+          <a href="{% url 'staff_detail' member.pk %}" style="font-weight:500;text-decoration:none;color:var(--ink);">{{ member.full_name }}</a>
+        </td>
+        <td style="font-size:.85rem;color:rgba(14,12,10,.6);">{{ member.role|default:"—" }}</td>
+        <td style="font-size:.82rem;color:rgba(14,12,10,.5);">{{ member.email }}</td>
+        <td style="font-size:.82rem;color:rgba(14,12,10,.5);">{{ member.phone|default:"—" }}</td>
+        <td style="font-size:.82rem;color:rgba(14,12,10,.5);">{{ member.hire_date|date:"M j, Y" }}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:.825rem;">{% if member.hourly_rate %}${{ member.hourly_rate }}/hr{% else %}—{% endif %}</td>
+        <td><span class="badge badge-{{ member.status }}">{{ member.get_status_display }}</span></td>
+        <td>
+          <a href="{% url 'staff_detail' member.pk %}" class="btn btn-outline btn-sm">View</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">👥</div>
+    <p>No staff members yet.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

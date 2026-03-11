@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block topbar_title %}Menu Item{% endblock %}
+{% block nav_menu %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'menu_list' %}" class="btn btn-outline btn-sm">← Back to Menu</a>
+  <a href="/admin/menu/menuitem/{{ item.pk }}/change/" class="btn btn-primary btn-sm">Edit Item</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ item.name }}</h1>
+    <div class="sub">{{ item.category.name }}</div>
+  </div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;color:var(--gold)">${{ item.price }}</div>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:2rem;">
+  <div class="card">
+    <div class="detail-field">
+      <div class="field-label">Description</div>
+      <div class="field-value" style="line-height:1.6;">{{ item.description|default:"No description provided." }}</div>
+    </div>
+    <div style="display:flex;gap:1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--cream);">
+      <div class="detail-field" style="margin:0;">
+        <div class="field-label">Category</div>
+        <div class="field-value"><a href="{% url 'category_detail' item.category.pk %}" style="color:var(--gold);text-decoration:none;">{{ item.category.name }}</a></div>
+      </div>
+      <div class="detail-field" style="margin:0;">
+        <div class="field-label">Price</div>
+        <div class="field-value" style="color:var(--gold);font-weight:500;">${{ item.price }}</div>
+      </div>
+      <div class="detail-field" style="margin:0;">
+        <div class="field-label">Status</div>
+        <div class="field-value">
+          {% if item.is_available %}<span class="badge badge-confirmed">Available</span>{% else %}<span class="badge badge-inactive">86'd</span>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-header" style="font-size:1rem;">Attributes</div>
+    <div style="display:flex;flex-direction:column;gap:.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.875rem;">
+        <span style="color:rgba(14,12,10,.6);">Vegetarian</span>
+        <span>{% if item.is_vegetarian %}✅{% else %}—{% endif %}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.875rem;">
+        <span style="color:rgba(14,12,10,.6);">Vegan</span>
+        <span>{% if item.is_vegan %}✅{% else %}—{% endif %}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.875rem;">
+        <span style="color:rgba(14,12,10,.6);">Gluten Free</span>
+        <span>{% if item.is_gluten_free %}✅{% else %}—{% endif %}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.875rem;">
+        <span style="color:rgba(14,12,10,.6);">Featured</span>
+        <span>{% if item.is_featured %}⭐{% else %}—{% endif %}</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

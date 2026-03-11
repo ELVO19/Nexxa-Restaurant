@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Staff Member{% endblock %}
+{% block topbar_title %}{{ action }} Staff Member{% endblock %}
+{% block nav_staff %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'staff_list' %}" class="btn btn-outline btn-sm">← Staff</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ action }} Staff Member</h1>
+    {% if member %}<div class="sub">{{ member.full_name }}</div>{% endif %}
+  </div>
+</div>
+
+<form method="post" style="max-width:760px;">
+  {% csrf_token %}
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="section-header" style="font-size:1rem;">Personal Info</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>First Name *</label>
+        <input type="text" name="first_name" value="{{ member.first_name|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Last Name *</label>
+        <input type="text" name="last_name" value="{{ member.last_name|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" name="email" value="{{ member.email|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ member.phone|default:'' }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="section-header" style="font-size:1rem;">Employment Details</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Role</label>
+        <select name="role">
+          <option value="">— No Role —</option>
+          {% for role in roles %}
+          <option value="{{ role.pk }}" {% if member.role_id == role.pk %}selected{% endif %}>{{ role.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select name="status">
+          {% if action == "Edit" %}
+            {% for val, label in status_choices %}
+            <option value="{{ val }}" {% if val == member.status %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          {% else %}
+            <option value="active">Active</option>
+            <option value="on_leave">On Leave</option>
+            <option value="inactive">Inactive</option>
+          {% endif %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Hire Date *</label>
+        <input type="date" name="hire_date" value="{{ member.hire_date|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Hourly Rate ($)</label>
+        <input type="number" name="hourly_rate" value="{{ member.hourly_rate|default:'' }}" step="0.01" min="0" placeholder="e.g. 18.50">
+      </div>
+      <div class="form-group full">
+        <label>Notes</label>
+        <textarea name="notes">{{ member.notes|default:'' }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:1rem;">
+    <button type="submit" class="btn btn-gold" style="padding:.65rem 2rem;">{{ action }} Member</button>
+    <a href="{% url 'staff_list' %}" class="btn btn-outline">Cancel</a>
+  </div>
+</form>
+{% endblock %}

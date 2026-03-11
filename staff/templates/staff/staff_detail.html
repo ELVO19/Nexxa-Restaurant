@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ member.full_name }}{% endblock %}
+{% block topbar_title %}Staff Member{% endblock %}
+{% block nav_staff %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'staff_list' %}" class="btn btn-outline btn-sm">← Staff</a>
+  <a href="{% url 'staff_edit' member.pk %}" class="btn btn-primary btn-sm">Edit</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ member.full_name }}</h1>
+    <div class="sub">{{ member.role|default:"No role assigned" }}</div>
+  </div>
+  <span class="badge badge-{{ member.status }}" style="font-size:.8rem;padding:.4rem 1rem;">{{ member.get_status_display }}</span>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:2rem;">
+  <div class="card">
+    <div class="section-header" style="font-size:1rem;">Profile</div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-field">
+          <div class="field-label">Full Name</div>
+          <div class="field-value">{{ member.full_name }}</div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Email</div>
+          <div class="field-value"><a href="mailto:{{ member.email }}" style="color:var(--gold);text-decoration:none;">{{ member.email }}</a></div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Phone</div>
+          <div class="field-value">{{ member.phone|default:"—" }}</div>
+        </div>
+      </div>
+      <div>
+        <div class="detail-field">
+          <div class="field-label">Role</div>
+          <div class="field-value">{{ member.role|default:"—" }}</div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Hire Date</div>
+          <div class="field-value">{{ member.hire_date|date:"F j, Y" }}</div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Hourly Rate</div>
+          <div class="field-value">{% if member.hourly_rate %}${{ member.hourly_rate }}/hr{% else %}—{% endif %}</div>
+        </div>
+      </div>
+    </div>
+
+    {% if member.notes %}
+    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--cream);">
+      <div class="detail-field" style="margin:0;">
+        <div class="field-label">Notes</div>
+        <div class="field-value" style="margin-top:.4rem;line-height:1.6;color:rgba(14,12,10,.7);">{{ member.notes }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="section-header" style="font-size:1rem;">Upcoming Shifts</div>
+    {% if shifts %}
+    {% for shift in shifts %}
+    <div style="padding:.6rem 0;border-bottom:1px solid var(--cream);font-size:.85rem;">
+      <div style="font-weight:500;">{{ shift.date|date:"D, M j" }}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:.75rem;color:rgba(14,12,10,.45);">{{ shift.start_time|time:"g:i A" }} – {{ shift.end_time|time:"g:i A" }}</div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div style="color:rgba(14,12,10,.35);font-size:.875rem;">No shifts scheduled.</div>
+    {% endif %}
+    <div style="margin-top:1rem;">
+      <a href="/admin/staff/shift/add/" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">+ Add Shift</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

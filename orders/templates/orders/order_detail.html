@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.pk }}{% endblock %}
+{% block topbar_title %}Order #{{ order.pk }}{% endblock %}
+{% block nav_orders %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'order_list' %}" class="btn btn-outline btn-sm">← Orders</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Order <span style="color:var(--gold)">#{{ order.pk }}</span></h1>
+    <div class="sub">{{ order.created_at|date:"F j, Y — g:i A" }}</div>
+  </div>
+  <span class="badge badge-{{ order.status }}" style="font-size:.8rem;padding:.4rem 1rem;">{{ order.get_status_display }}</span>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:2rem;">
+
+  <!-- Order items -->
+  <div>
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:1.5rem;">
+      <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">Items</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Unit Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in order.items.all %}
+          <tr>
+            <td style="font-weight:500;">{{ item.menu_item.name }}</td>
+            <td style="font-family:'DM Mono',monospace;font-size:.825rem;">${{ item.unit_price }}</td>
+            <td style="font-family:'DM Mono',monospace;font-size:.825rem;">× {{ item.quantity }}</td>
+            <td style="font-family:'DM Mono',monospace;font-size:.875rem;color:var(--gold);font-weight:500;">${{ item.subtotal }}</td>
+            <td style="font-size:.8rem;color:rgba(14,12,10,.5);">{{ item.notes|default:"" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="padding:1rem 1.5rem;border-top:1px solid var(--cream);display:flex;justify-content:flex-end;align-items:center;gap:1rem;">
+        <span style="font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(14,12,10,.4);">Total</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--gold)">${{ order.total }}</span>
+      </div>
+    </div>
+
+    {% if order.customer_notes %}
+    <div class="card">
+      <div class="detail-field" style="margin:0;">
+        <div class="field-label">Customer Notes</div>
+        <div class="field-value" style="margin-top:.4rem;line-height:1.5;">{{ order.customer_notes }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Side info & status update -->
+  <div>
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="section-header" style="font-size:1rem;">Details</div>
+      <div class="detail-field">
+        <div class="field-label">Type</div>
+        <div class="field-value"><span class="badge badge-{{ order.order_type }}">{{ order.get_order_type_display }}</span></div>
+      </div>
+      {% if order.table_number %}
+      <div class="detail-field">
+        <div class="field-label">Table</div>
+        <div class="field-value">Table {{ order.table_number }}</div>
+      </div>
+      {% endif %}
+      {% if order.customer_name %}
+      <div class="detail-field">
+        <div class="field-label">Customer</div>
+        <div class="field-value">{{ order.customer_name }}</div>
+      </div>
+      {% endif %}
+      <div class="detail-field" style="margin-bottom:0;">
+        <div class="field-label">Last Updated</div>
+        <div class="field-value" style="font-size:.85rem;color:rgba(14,12,10,.5);">{{ order.updated_at|date:"M j, g:i A" }}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header" style="font-size:1rem;">Update Status</div>
+      <form method="post" action="{% url 'order_update_status' order.pk %}">
+        {% csrf_token %}
+        <div class="form-group" style="margin-bottom:1rem;">
+          <label>New Status</label>
+          <select name="status">
+            {% for val, label in order.STATUS_CHOICES %}
+            <option value="{{ val }}" {% if val == order.status %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">Update Status</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

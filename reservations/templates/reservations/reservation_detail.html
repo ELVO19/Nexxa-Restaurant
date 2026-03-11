@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ reservation.customer_name }}{% endblock %}
+{% block topbar_title %}Reservation Detail{% endblock %}
+{% block nav_reservations %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'reservation_list' %}" class="btn btn-outline btn-sm">← Reservations</a>
+  <a href="{% url 'reservation_edit' reservation.pk %}" class="btn btn-primary btn-sm">Edit</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ reservation.customer_name }}</h1>
+    <div class="sub">Booked {{ reservation.created_at|date:"M j, Y" }}</div>
+  </div>
+  <span class="badge badge-{{ reservation.status }}" style="font-size:.8rem;padding:.4rem 1rem;">{{ reservation.get_status_display }}</span>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:2rem;">
+  <div class="card">
+    <div class="section-header" style="font-size:1rem;">Booking Details</div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-field">
+          <div class="field-label">Date</div>
+          <div class="field-value" style="font-size:1.1rem;">{{ reservation.date|date:"l, F j, Y" }}</div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Time</div>
+          <div class="field-value" style="font-size:1.1rem;">{{ reservation.time|time:"g:i A" }}</div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Party Size</div>
+          <div class="field-value">{{ reservation.party_size }} guest{{ reservation.party_size|pluralize }}</div>
+        </div>
+        {% if reservation.table_number %}
+        <div class="detail-field">
+          <div class="field-label">Table Assigned</div>
+          <div class="field-value">Table {{ reservation.table_number }}</div>
+        </div>
+        {% endif %}
+      </div>
+      <div>
+        <div class="detail-field">
+          <div class="field-label">Email</div>
+          <div class="field-value"><a href="mailto:{{ reservation.customer_email }}" style="color:var(--gold);text-decoration:none;">{{ reservation.customer_email }}</a></div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Phone</div>
+          <div class="field-value">{{ reservation.customer_phone }}</div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Status</div>
+          <div class="field-value"><span class="badge badge-{{ reservation.status }}">{{ reservation.get_status_display }}</span></div>
+        </div>
+      </div>
+    </div>
+
+    {% if reservation.special_requests %}
+    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--cream);">
+      <div class="detail-field" style="margin:0;">
+        <div class="field-label">Special Requests</div>
+        <div class="field-value" style="margin-top:.4rem;line-height:1.6;color:rgba(14,12,10,.7);">{{ reservation.special_requests }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="section-header" style="font-size:1rem;">Quick Actions</div>
+    <div style="display:flex;flex-direction:column;gap:.75rem;">
+      <a href="{% url 'reservation_edit' reservation.pk %}" class="btn btn-gold" style="justify-content:center;">Edit Reservation</a>
+      <a href="mailto:{{ reservation.customer_email }}" class="btn btn-outline" style="justify-content:center;">Email Guest</a>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--cream);">
+      <div class="detail-field" style="margin:0;">
+        <div class="field-label">Last Updated</div>
+        <div class="field-value" style="font-size:.8rem;color:rgba(14,12,10,.4);">{{ reservation.updated_at|date:"M j, Y g:i A" }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

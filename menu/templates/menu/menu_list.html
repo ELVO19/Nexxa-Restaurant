@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Menu{% endblock %}
+{% block topbar_title %}Menu{% endblock %}
+{% block nav_menu %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="/admin/menu/menuitem/add/" class="btn btn-primary btn-sm">+ Add Item</a>
+  <a href="/admin/menu/category/add/" class="btn btn-outline btn-sm">+ Category</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Menu</h1>
+    <div class="sub">{{ categories|length }} categories</div>
+  </div>
+</div>
+
+{% if featured %}
+<div class="section-header">Featured Items</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2.5rem;">
+  {% for item in featured %}
+  <a href="{% url 'menu_detail' item.pk %}" style="text-decoration:none;color:inherit;">
+    <div class="card card-sm" style="border-top:3px solid var(--gold);transition:box-shadow .15s;" onmouseover="this.style.boxShadow='0 4px 16px var(--shadow)'" onmouseout="this.style.boxShadow=''">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;">
+        <div style="font-weight:500;font-size:.95rem;">{{ item.name }}</div>
+        <div style="font-family:'DM Mono',monospace;font-size:.85rem;color:var(--gold);white-space:nowrap;margin-left:.75rem;">${{ item.price }}</div>
+      </div>
+      {% if item.description %}<div style="font-size:.8rem;color:rgba(14,12,10,.5);line-height:1.4;">{{ item.description|truncatechars:70 }}</div>{% endif %}
+      <div style="margin-top:.6rem;">
+        {% if item.is_vegetarian %}<span class="diet-tag diet-veg">Veg</span>{% endif %}
+        {% if item.is_vegan %}<span class="diet-tag diet-vegan">Vegan</span>{% endif %}
+        {% if item.is_gluten_free %}<span class="diet-tag diet-gf">GF</span>{% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% for category in categories %}
+<div style="margin-bottom:2.5rem;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--cream);">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;">
+      {% if category.icon %}{{ category.icon }} {% endif %}{{ category.name }}
+    </div>
+    <span style="font-family:'DM Mono',monospace;font-size:.65rem;color:rgba(14,12,10,.35);letter-spacing:.1em;">{{ category.items.count }} ITEMS</span>
+  </div>
+  {% if category.items.all %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Description</th>
+        <th>Dietary</th>
+        <th>Price</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in category.items.all %}
+      <tr>
+        <td>
+          <a href="{% url 'menu_detail' item.pk %}" style="font-weight:500;text-decoration:none;color:var(--ink);">{{ item.name }}</a>
+          {% if item.is_featured %}<span style="font-family:'DM Mono',monospace;font-size:.55rem;background:rgba(184,147,90,.15);color:var(--gold);padding:.1rem .4rem;border-radius:3px;margin-left:.4rem;letter-spacing:.08em;">FEATURED</span>{% endif %}
+        </td>
+        <td style="color:rgba(14,12,10,.5);font-size:.825rem;">{{ item.description|truncatechars:60 }}</td>
+        <td>
+          {% if item.is_vegetarian %}<span class="diet-tag diet-veg">Veg</span>{% endif %}
+          {% if item.is_vegan %}<span class="diet-tag diet-vegan">Vegan</span>{% endif %}
+          {% if item.is_gluten_free %}<span class="diet-tag diet-gf">GF</span>{% endif %}
+        </td>
+        <td style="font-family:'DM Mono',monospace;font-size:.875rem;color:var(--gold);font-weight:500;">${{ item.price }}</td>
+        <td>
+          {% if item.is_available %}
+            <span class="badge badge-confirmed">Available</span>
+          {% else %}
+            <span class="badge badge-inactive">86'd</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div style="color:rgba(14,12,10,.35);font-size:.875rem;padding:.75rem 0;">No items in this category.</div>
+  {% endif %}
+</div>
+{% empty %}
+<div class="empty-state">
+  <div class="empty-icon">📖</div>
+  <p>No menu categories yet. <a href="/admin/menu/category/add/" style="color:var(--gold);">Add one in admin →</a></p>
+</div>
+{% endfor %}
+{% endblock %}

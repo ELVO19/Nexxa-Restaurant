@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Nexxa{% endblock %} — Restaurant Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0e0c0a;
+      --paper: #f7f4ef;
+      --cream: #ebe4d8;
+      --gold: #b8935a;
+      --gold-light: #d4aa75;
+      --rust: #9b4a2a;
+      --sage: #5a6e5a;
+      --mist: #c8cfc8;
+      --shadow: rgba(14,12,10,0.10);
+      --sidebar-w: 220px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar-logo .wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .sidebar-logo .tagline {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .sidebar-nav { flex: 1; padding: 1.5rem 0; }
+
+    .nav-section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      padding: 0.75rem 1.5rem 0.4rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.65rem 1.5rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      transition: all 0.18s ease;
+      border-left: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-light);
+      background: rgba(255,255,255,0.04);
+      border-left-color: rgba(184,147,90,0.4);
+    }
+
+    .nav-link.active {
+      color: var(--gold);
+      background: rgba(184,147,90,0.1);
+      border-left-color: var(--gold);
+      font-weight: 500;
+    }
+
+    .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar-footer a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.2);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+
+    .sidebar-footer a:hover { color: var(--gold); }
+
+    /* ── Main content ── */
+    .main-wrap {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--cream);
+      padding: 0 2.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-actions { display: flex; gap: 0.75rem; align-items: center; }
+
+    .page-content { padding: 2.5rem; flex: 1; }
+
+    /* ── Messages ── */
+    .messages { margin-bottom: 1.5rem; }
+    .message {
+      padding: 0.75rem 1.25rem;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+      border-left: 3px solid var(--gold);
+      background: rgba(184,147,90,0.08);
+    }
+    .message.error { border-left-color: var(--rust); background: rgba(155,74,42,0.08); }
+
+    /* ── Cards ── */
+    .card {
+      background: white;
+      border: 1px solid var(--cream);
+      border-radius: 6px;
+      padding: 1.75rem;
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+    .card-sm { padding: 1.25rem; }
+
+    /* ── Stat grid ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--cream);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(14,12,10,0.4);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    /* ── Tables ── */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .data-table th {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(14,12,10,0.4);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--cream);
+      background: var(--paper);
+    }
+    .data-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--cream);
+      vertical-align: middle;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(239,233,223,0.4); }
+
+    /* ── Badges ── */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .badge-pending   { background: #fef3c7; color: #92400e; }
+    .badge-confirmed { background: #d1fae5; color: #065f46; }
+    .badge-preparing { background: #dbeafe; color: #1e40af; }
+    .badge-ready     { background: #e0e7ff; color: #3730a3; }
+    .badge-delivered, .badge-completed { background: #f0fdf4; color: #14532d; }
+    .badge-cancelled, .badge-no_show  { background: #fee2e2; color: #991b1b; }
+    .badge-seated    { background: #fdf4ff; color: #6b21a8; }
+    .badge-active    { background: #d1fae5; color: #065f46; }
+    .badge-on_leave  { background: #fef3c7; color: #92400e; }
+    .badge-inactive  { background: #f3f4f6; color: #4b5563; }
+    .badge-dine_in   { background: #e0e7ff; color: #3730a3; }
+    .badge-takeaway  { background: #fdf4ff; color: #6b21a8; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--ink); color: white; border-color: var(--ink); }
+    .btn-primary:hover { background: #2a2521; }
+    .btn-gold { background: var(--gold); color: white; border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--cream); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-sm { padding: 0.35rem 0.8rem; font-size: 0.75rem; }
+
+    /* ── Forms ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(14,12,10,0.5);
+    }
+    input, select, textarea {
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--cream);
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      color: var(--ink);
+      background: white;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184,147,90,0.12);
+    }
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* ── Page header ── */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--cream);
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+    .page-header .sub { font-size: 0.8rem; color: rgba(14,12,10,0.4); margin-top: 0.3rem; }
+
+    /* ── Filter bar ── */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-bar .filter-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(14,12,10,0.4);
+      margin-right: 0.25rem;
+    }
+    .filter-chip {
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      text-decoration: none;
+      border: 1px solid var(--cream);
+      color: rgba(14,12,10,0.6);
+      transition: all 0.15s;
+    }
+    .filter-chip:hover, .filter-chip.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(184,147,90,0.06);
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: rgba(14,12,10,0.35);
+    }
+    .empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state p { font-size: 0.9rem; }
+
+    /* ── Detail rows ── */
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .detail-field { margin-bottom: 1.25rem; }
+    .detail-field .field-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(14,12,10,0.4);
+      margin-bottom: 0.3rem;
+    }
+    .detail-field .field-value { font-size: 0.95rem; }
+
+    /* ── Dietary tags ── */
+    .diet-tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      margin-right: 0.3rem;
+    }
+    .diet-veg   { background: #d1fae5; color: #065f46; }
+    .diet-vegan { background: #dcfce7; color: #14532d; }
+    .diet-gf    { background: #fef9c3; color: #854d0e; }
+
+    /* ── Section header ── */
+    .section-header {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--cream);
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="wordmark">Nexxa</div>
+      <div class="tagline">Restaurant Management</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Operations</div>
+      <a href="{% url 'order_list' %}" class="nav-link {% block nav_orders %}{% endblock %}">
+        <span class="nav-icon">🍽</span> Orders
+      </a>
+      <a href="{% url 'reservation_list' %}" class="nav-link {% block nav_reservations %}{% endblock %}">
+        <span class="nav-icon">📅</span> Reservations
+      </a>
+      <div class="nav-section-label">Restaurant</div>
+      <a href="{% url 'menu_list' %}" class="nav-link {% block nav_menu %}{% endblock %}">
+        <span class="nav-icon">📖</span> Menu
+      </a>
+      <a href="{% url 'staff_list' %}" class="nav-link {% block nav_staff %}{% endblock %}">
+        <span class="nav-icon">👥</span> Staff
+      </a>
+      <div class="nav-section-label">System</div>
+      <a href="/admin/" class="nav-link">
+        <span class="nav-icon">⚙️</span> Admin Panel
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/admin/">Django Admin ↗</a>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <div class="topbar">
+      <div class="topbar-title">{% block topbar_title %}{% endblock %}</div>
+      <div class="topbar-actions">{% block topbar_actions %}{% endblock %}</div>
+    </div>
+    <div class="page-content">
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+</body>
+</html>

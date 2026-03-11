@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Reservations{% endblock %}
+{% block topbar_title %}Reservations{% endblock %}
+{% block nav_reservations %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'reservation_create' %}" class="btn btn-primary btn-sm">+ New Reservation</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Reservations</h1>
+    <div class="sub">{{ reservations|length }} booking{{ reservations|length|pluralize }}</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Status:</span>
+  <a href="{% url 'reservation_list' %}" class="filter-chip {% if not current_status %}active{% endif %}">All</a>
+  {% for val, label in status_choices %}
+  <a href="?status={{ val }}{% if current_date %}&date={{ current_date }}{% endif %}" class="filter-chip {% if current_status == val %}active{% endif %}">{{ label }}</a>
+  {% endfor %}
+  <span style="margin-left:.75rem;">
+    <input type="date" value="{{ current_date }}" onchange="window.location='?{% if current_status %}status={{ current_status }}&{% endif %}date='+this.value" style="font-size:.75rem;padding:.28rem .6rem;">
+  </span>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  {% if reservations %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Guest</th>
+        <th>Date & Time</th>
+        <th>Party</th>
+        <th>Table</th>
+        <th>Contact</th>
+        <th>Status</th>
+        <th>Special Requests</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for res in reservations %}
+      <tr>
+        <td style="font-weight:500;">{{ res.customer_name }}</td>
+        <td>
+          <div style="font-size:.875rem;">{{ res.date|date:"M j, Y" }}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:.75rem;color:rgba(14,12,10,.45);">{{ res.time|time:"g:i A" }}</div>
+        </td>
+        <td style="font-family:'DM Mono',monospace;font-size:.875rem;">{{ res.party_size }} guests</td>
+        <td>{% if res.table_number %}Table {{ res.table_number }}{% else %}<span style="color:rgba(14,12,10,.3)">—</span>{% endif %}</td>
+        <td style="font-size:.8rem;color:rgba(14,12,10,.5);">{{ res.customer_phone }}</td>
+        <td><span class="badge badge-{{ res.status }}">{{ res.get_status_display }}</span></td>
+        <td style="font-size:.8rem;color:rgba(14,12,10,.5);">{{ res.special_requests|truncatechars:40|default:"—" }}</td>
+        <td>
+          <a href="{% url 'reservation_detail' res.pk %}" class="btn btn-outline btn-sm">View</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">📅</div>
+    <p>No reservations found.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

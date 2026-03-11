@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}New Order{% endblock %}
+{% block topbar_title %}New Order{% endblock %}
+{% block nav_orders %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'order_list' %}" class="btn btn-outline btn-sm">← Orders</a>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+  .menu-item-row { display:flex; align-items:center; gap:1rem; padding:.75rem 1rem; border-bottom:1px solid var(--cream); }
+  .menu-item-row:last-child { border-bottom:none; }
+  .menu-item-row:hover { background:rgba(239,233,223,.4); }
+  .qty-input { width:70px; text-align:center; }
+  .category-header { background:var(--paper); padding:.5rem 1rem; font-family:'DM Mono',monospace; font-size:.6rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(14,12,10,.4); border-bottom:1px solid var(--cream); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div><h1>New Order</h1></div>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+
+    <!-- Order details -->
+    <div>
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="section-header" style="font-size:1rem;">Order Info</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Order Type</label>
+            <select name="order_type">
+              <option value="dine_in">Dine In</option>
+              <option value="takeaway">Takeaway</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Table Number</label>
+            <input type="number" name="table_number" min="1" placeholder="e.g. 4">
+          </div>
+          <div class="form-group full">
+            <label>Customer Name</label>
+            <input type="text" name="customer_name" placeholder="Optional">
+          </div>
+          <div class="form-group full">
+            <label>Notes</label>
+            <textarea name="customer_notes" placeholder="Allergies, special requests…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:.75rem;">Place Order</button>
+    </div>
+
+    <!-- Menu items -->
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">Select Items</div>
+
+      {% regroup menu_items by category as by_category %}
+      {% for cat_group in by_category %}
+        <div class="category-header">{{ cat_group.grouper.name }}</div>
+        {% for item in cat_group.list %}
+        <div class="menu-item-row">
+          <input type="hidden" name="item_ids" value="{{ item.pk }}">
+          <div style="flex:1;">
+            <div style="font-weight:500;font-size:.875rem;">{{ item.name }}</div>
+            {% if item.description %}<div style="font-size:.75rem;color:rgba(14,12,10,.45);">{{ item.description|truncatechars:55 }}</div>{% endif %}
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:.825rem;color:var(--gold);white-space:nowrap;">${{ item.price }}</div>
+          <input type="number" name="quantities" value="0" min="0" max="20" class="qty-input">
+        </div>
+        {% endfor %}
+      {% empty %}
+        <div class="empty-state" style="padding:2rem;"><div class="empty-icon" style="font-size:2rem;">📖</div><p>No menu items. <a href="/admin/menu/menuitem/add/" style="color:var(--gold);">Add some →</a></p></div>
+      {% endfor %}
+    </div>
+
+  </div>
+</form>
+{% endblock %}

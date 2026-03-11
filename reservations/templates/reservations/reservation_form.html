@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Reservation{% endblock %}
+{% block topbar_title %}{{ action }} Reservation{% endblock %}
+{% block nav_reservations %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'reservation_list' %}" class="btn btn-outline btn-sm">← Reservations</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ action }} Reservation</h1>
+    {% if reservation %}<div class="sub">{{ reservation.customer_name }}</div>{% endif %}
+  </div>
+</div>
+
+<form method="post" style="max-width:760px;">
+  {% csrf_token %}
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="section-header" style="font-size:1rem;">Guest Information</div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Full Name *</label>
+        <input type="text" name="customer_name" value="{{ reservation.customer_name|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" name="customer_email" value="{{ reservation.customer_email|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Phone *</label>
+        <input type="text" name="customer_phone" value="{{ reservation.customer_phone|default:'' }}" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="section-header" style="font-size:1rem;">Booking Details</div>
+    <div class="form-grid cols-3">
+      <div class="form-group">
+        <label>Date *</label>
+        <input type="date" name="date" value="{{ reservation.date|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Time *</label>
+        <input type="time" name="time" value="{{ reservation.time|default:'' }}" required>
+      </div>
+      <div class="form-group">
+        <label>Party Size *</label>
+        <input type="number" name="party_size" value="{{ reservation.party_size|default:2 }}" min="1" max="50" required>
+      </div>
+      {% if action == "Edit" %}
+      <div class="form-group">
+        <label>Status</label>
+        <select name="status">
+          {% for val, label in status_choices %}
+          <option value="{{ val }}" {% if val == reservation.status %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Table Number</label>
+        <input type="number" name="table_number" value="{{ reservation.table_number|default:'' }}" min="1" placeholder="Assign later">
+      </div>
+      {% endif %}
+      <div class="form-group full">
+        <label>Special Requests</label>
+        <textarea name="special_requests">{{ reservation.special_requests|default:'' }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:1rem;">
+    <button type="submit" class="btn btn-gold" style="padding:.65rem 2rem;">{{ action }} Reservation</button>
+    <a href="{% url 'reservation_list' %}" class="btn btn-outline">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block topbar_title %}Orders{% endblock %}
+{% block nav_orders %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'order_create' %}" class="btn btn-primary btn-sm">+ New Order</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Orders</h1>
+    <div class="sub">{{ orders|length }} order{{ orders|length|pluralize }}</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <a href="{% url 'order_list' %}" class="filter-chip {% if not current_status %}active{% endif %}">All</a>
+  {% for val, label in status_choices %}
+  <a href="?status={{ val }}" class="filter-chip {% if current_status == val %}active{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  {% if orders %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Order #</th>
+        <th>Type</th>
+        <th>Table</th>
+        <th>Customer</th>
+        <th>Items</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Time</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td style="font-family:'DM Mono',monospace;font-size:.875rem;font-weight:500;">#{{ order.pk }}</td>
+        <td><span class="badge badge-{{ order.order_type }}">{{ order.get_order_type_display }}</span></td>
+        <td>{% if order.table_number %}Table {{ order.table_number }}{% else %}<span style="color:rgba(14,12,10,.3)">—</span>{% endif %}</td>
+        <td>{{ order.customer_name|default:"—" }}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:.8rem;color:rgba(14,12,10,.5);">{{ order.items.count }}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:.875rem;color:var(--gold);font-weight:500;">${{ order.total }}</td>
+        <td><span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span></td>
+        <td style="font-size:.8rem;color:rgba(14,12,10,.45);">{{ order.created_at|date:"M j, g:i A" }}</td>
+        <td><a href="{% url 'order_detail' order.pk %}" class="btn btn-outline btn-sm">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">🍽</div>
+    <p>No orders{% if current_status %} with status "{{ current_status }}"{% endif %}.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

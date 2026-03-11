@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block topbar_title %}{{ category.name }}{% endblock %}
+{% block nav_menu %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'menu_list' %}" class="btn btn-outline btn-sm">← Menu</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{% if category.icon %}{{ category.icon }} {% endif %}{{ category.name }}</h1>
+    {% if category.description %}<div class="sub">{{ category.description }}</div>{% endif %}
+  </div>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  {% if items %}
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Description</th>
+        <th>Dietary</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td><a href="{% url 'menu_detail' item.pk %}" style="font-weight:500;text-decoration:none;color:var(--ink);">{{ item.name }}</a></td>
+        <td style="font-size:.825rem;color:rgba(14,12,10,.5);">{{ item.description|truncatechars:80 }}</td>
+        <td>
+          {% if item.is_vegetarian %}<span class="diet-tag diet-veg">Veg</span>{% endif %}
+          {% if item.is_vegan %}<span class="diet-tag diet-vegan">Vegan</span>{% endif %}
+          {% if item.is_gluten_free %}<span class="diet-tag diet-gf">GF</span>{% endif %}
+        </td>
+        <td style="font-family:'DM Mono',monospace;font-size:.875rem;color:var(--gold);font-weight:500;">${{ item.price }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state"><div class="empty-icon">🍽</div><p>No items in this category.</p></div>
+  {% endif %}
+</div>
+{% endblock %}
